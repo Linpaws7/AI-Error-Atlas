@@ -1,0 +1,29 @@
+name: Add or correct an error
+description: Propose a missing error, fix, or source correction
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      placeholder: ChromaDB, Python client version x.y.z
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error excerpt or existing entry
+      description: Remove secrets, account IDs, private endpoints, and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Cause, fix, and confirmation
+      description: Include the smallest reproducer you can share and what happened after the fix, if available.
+  - type: input
+    id: source
+    attributes:
+      label: First-party source
+      placeholder: https://
+    validations:
+      required: true

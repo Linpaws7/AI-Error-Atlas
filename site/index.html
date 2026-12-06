@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search AI, ML and RAG error messages across nine platforms. Find probable causes, copy practical fixes and check the official documentation.">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Error Atlas</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/theme.js"></script>
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#search">Skip to search</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="AI Error Atlas home"><span class="brand-icon" aria-hidden="true">!</span>AI Error Atlas</a>
+      <div class="topbar-actions">
+        <a class="quiet github-link" id="repo" hidden>GitHub</a>
+        <button class="theme-button" id="theme" type="button" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">◐</span> Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span id="coverage">Open-source troubleshooting</span></p>
+        <h1 id="headline">Find the fix for<br class="hero-break"> your <em>AI error.</em></h1>
+        <p class="intro">Search error messages across AI, ML and RAG tools. Get probable causes, fixes you can copy, and links to the official docs.</p>
+        <form id="search-form" role="search" hidden>
+          <label class="sr-only" for="search">Search errors</label>
+          <div class="search-field">
+            <span class="magnifier" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="Paste an error or search by keyword" autocomplete="off" spellcheck="false">
+            <button id="clear-search" type="button" hidden>Clear</button>
+            <kbd id="shortcut" aria-hidden="true">/</kbd>
+          </div>
+        </form>
+        <noscript><p class="notice">Enable JavaScript to search the atlas. You can also open the <a href="./data/errors.js">catalog file</a>.</p></noscript>
+        <p id="load-status" role="status">Loading the error catalog…</p>
+        <div class="examples" id="examples" hidden>
+          <span>Try</span>
+          <button type="button" data-query="CUDA out of memory">CUDA out of memory</button>
+          <button type="button" data-query="429">429</button>
+          <button type="button" data-query="embedding dimension">embedding dimension</button>
+        </div>
+      </div>
+      <aside class="spotlight" aria-labelledby="spotlight-title" hidden>
+        <div class="terminal-bar"><span class="terminal-dot" aria-hidden="true"></span><span id="spotlight-title">Example diagnosis</span></div>
+        <div class="terminal-body">
+          <span class="terminal-context">OPENAI API</span>
+          <div class="terminal-error"><span aria-hidden="true">›</span><code>429 insufficient_quota</code></div>
+          <p>Check your project’s billing and usage limits before retrying.</p>
+          <a id="spotlight-link" class="terminal-link" href="#openai-insufficient-quota">See the fix</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="browse" id="catalog" aria-labelledby="catalog-title" hidden>
+      <div class="browse-heading">
+        <h2 id="catalog-title">Browse errors</h2>
+        <p class="count" id="count" role="status" aria-live="polite"></p>
+      </div>
+      <div class="toolbar">
+        <div id="platforms" role="group" aria-label="Filter by platform"></div>
+        <div class="topic-field">
+          <label for="topic">Issue type</label>
+          <select id="topic"></select>
+        </div>
+      </div>
+      <div id="results"></div>
+      <p id="more-row" hidden><button type="button" class="more" id="more">Show more</button></p>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>AI Error Atlas</span>
+    <p>Search text stays in your browser. <a href="./about.html">How fixes are reviewed</a></p>
+  </footer>
+  <p id="feedback" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "ai-error-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Searchable, source-linked troubleshooting for AI, ML, LLM and RAG developers",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1 --directory site",
+    "lookup": "node scripts/lookup.js",
+    "test": "node --test",
+    "test:examples": "python3 scripts/check_examples.py",
+    "test:browser": "python3 tests/browser_smoke.py",
+    "links": "python3 scripts/check_links.py"
+  }
+}
