@@ -3474,7 +3474,8 @@ export default [
       "The default collator attempts to stack them."
     ],
     "solutions": [
-      "Use an explicit collation rule such as padding or bucketing.",
+      "Pad variable-length samples to a common length and carry a mask, or batch samples of the same shape together.",
+      "Reshape only when the element count and intended layout already match; reshaping cannot add missing values.",
       "If batching is unnecessary, preserve a list and process samples individually."
     ],
     "confirm": "The resulting batch tensors and masks have the intended shapes.",
@@ -3484,10 +3485,18 @@ export default [
         "url": "https://docs.pytorch.org/docs/stable/generated/torch.stack.html"
       },
       {
+        "label": "PyTorch pad_sequence",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.rnn.pad_sequence.html"
+      },
+      {
         "label": "PyTorch data loading",
         "url": "https://docs.pytorch.org/docs/stable/data.html"
       }
     ],
+    "example": {
+      "language": "python",
+      "code": "import torch\nfrom torch.nn.utils.rnn import pad_sequence\n\nsamples = [torch.tensor([1, 2]), torch.tensor([3, 4, 5])]\ntry:\n    torch.stack(samples)\nexcept RuntimeError as error:\n    assert \"equal size\" in str(error)\n    print(error)\nelse:\n    raise AssertionError(\"Unequal-length tensors should not stack\")\n\n# Padding supplies the missing positions; reshape does not.\nbatch = pad_sequence(samples, batch_first=True, padding_value=0)\nlengths = torch.tensor([sample.numel() for sample in samples])\nmask = torch.arange(batch.size(1)) < lengths[:, None]\nassert batch.tolist() == [[1, 2, 0], [3, 4, 5]]\nassert mask.tolist() == [[True, True, False], [True, True, True]]\nprint(batch, mask)"
+    },
     "aliases": [
       "collate_fn",
       "ragged batch",
